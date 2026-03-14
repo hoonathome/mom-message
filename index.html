@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엄마, 괜찮아?</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f7f7f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 360px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #888;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    .btn {
+      width: 100%;
+      padding: 36px 20px;
+      font-size: 28px;
+      font-weight: 500;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: transform 0.1s, opacity 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); opacity: 0.85; }
+    .btn-green { background: #25D366; }
+    .btn-orange { background: #FF9500; }
+    .status {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      text-align: center;
+      width: 100%;
+    }
+    .status.success { background: #e6f9ee; color: #1a7a3f; border: 1px solid #a8e6c1; }
+    .status.warning { background: #fff8e6; color: #7a4f00; border: 1px solid #ffe0a0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p class="subtitle">베를린에서 보내는 마음 💙</p>
+    <h1>엄마, 괜찮아?</h1>
+
+    <button class="btn btn-green" onclick="sendOkay()">나 괜찮아 👍</button>
+    <button class="btn btn-orange" onclick="sendCallMe()">전화해 줘 📞</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const PHONE = '4915226898673';
+
+    function showStatus(msg, ok) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.className = 'status ' + (ok ? 'success' : 'warning');
+    }
+
+    function sendOkay() {
+      const msg = encodeURIComponent('엄마야~ 나 괜찮아! 걱정하지 마 ❤️');
+      window.open('https://wa.me/' + PHONE + '?text=' + msg, '_blank');
+      showStatus('WhatsApp이 열렸어요! 보내기를 눌러주세요 ✓', true);
+    }
+
+    function sendCallMe() {
+      const msg = encodeURIComponent('전화해 줘~ 엄마야 📞');
+      window.open('https://wa.me/' + PHONE + '?text=' + msg, '_blank');
+      showStatus('WhatsApp이 열렸어요! 보내기를 눌러주세요 ✓', true);
+    }
+  </script>
+</body>
+</html>
